@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browser Agent UI</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1><i class="fas fa-globe"></i> Browser Agent</h1>
+      <p>Control your browser with AI assistance</p>
+    </header>
+
+    <div class="tabs">
+      <div class="tab-buttons">
+        <button class="tab-btn active" data-tab="agent-settings">Agent Settings</button>
+        <button class="tab-btn" data-tab="llm-settings">LLM Settings</button>
+        <button class="tab-btn" data-tab="browser-settings">Browser Settings</button>
+        <button class="tab-btn" data-tab="run-agent">Run Agent</button>
+        <button class="tab-btn" data-tab="results">Results</button>
+      </div>
+
+      <div class="tab-content active" id="agent-settings">
+        <h2><i class="fas fa-cog"></i> Agent Configuration</h2>
+        <div class="form-group">
+          <label>Agent Type</label>
+          <div class="radio-group">
+            <label><input type="radio" name="agent-type" value="org" checked> Original</label>
+            <label><input type="radio" name="agent-type" value="custom"> Custom</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="max-steps">Max Steps</label>
+          <input type="range" id="max-steps" min="1" max="50" value="20">
+          <span id="max-steps-value">20</span>
+        </div>
+
+        <div class="form-group">
+          <label for="max-actions">Max Actions per Step</label>
+          <input type="range" id="max-actions" min="1" max="10" value="3">
+          <span id="max-actions-value">3</span>
+        </div>
+
+        <div class="form-group">
+          <label><input type="checkbox" id="use-vision"> Use Vision</label>
+        </div>
+      </div>
+
+      <div class="tab-content" id="llm-settings">
+        <h2><i class="fas fa-brain"></i> LLM Configuration</h2>
+        <div class="form-group">
+            <label for="llm-provider">LLM Provider</label>
+            <select id="llm-provider">
+              <option value="openai">OpenAI</option>
+              <option value="gemini">Google Gemini</option>
+              <option value="ollama">Ollama</option>
+              <option value="anthropic">Anthropic</option>
+            </select>
+          </div>
+          
+          <div class="form-group" id="api-key-group">
+            <label for="llm-key">API Key</label>
+            <input type="password" id="llm-key" placeholder="Enter API key">
+          </div>
+          
+          <div class="form-group" id="gemini-model-group" style="display:none;">
+            <label for="gemini-model">Gemini Model</label>
+            <select id="gemini-model">
+              <option value="gemini-pro">Gemini Pro</option>
+              <option value="gemini-pro-vision">Gemini Pro Vision</option>
+              <option value="gemini-ultra">Gemini Ultra</option>
+            </select>
+          </div>
+
+        <div class="form-group">
+          <label for="llm-model">Model Name</label>
+          <input type="text" id="llm-model" value="gpt-4">
+        </div>
+
+        <div class="form-group" id="context-length-group">
+          <label for="llm-context">Context Length</label>
+          <input type="range" id="llm-context" min="256" max="8192" value="4096" step="256">
+          <span id="llm-context-value">4096</span>
+        </div>
+
+        <div class="form-group">
+          <label for="llm-temp">Temperature</label>
+          <input type="range" id="llm-temp" min="0" max="2" value="0.7" step="0.1">
+          <span id="llm-temp-value">0.7</span>
+        </div>
+
+        <div class="form-group">
+          <label for="llm-url">Base URL</label>
+          <input type="text" id="llm-url" placeholder="https://api.openai.com/v1">
+        </div>
+
+        <div class="form-group">
+          <label for="llm-key">API Key</label>
+          <input type="password" id="llm-key" placeholder="Leave blank to use .env">
+        </div>
+      </div>
+
+      <div class="tab-content" id="browser-settings">
+        <h2><i class="fas fa-window-maximize"></i> Browser Configuration</h2>
+        <div class="form-group">
+          <label><input type="checkbox" id="use-own-browser"> Use Own Browser</label>
+        </div>
+
+        <div class="form-group">
+          <label><input type="checkbox" id="keep-browser-open"> Keep Browser Open</label>
+        </div>
+
+        <div class="form-group">
+          <label><input type="checkbox" id="headless" checked> Headless Mode</label>
+        </div>
+
+        <div class="form-group">
+          <label><input type="checkbox" id="disable-security"> Disable Security</label>
+        </div>
+
+        <div class="form-group">
+          <label><input type="checkbox" id="enable-recording"> Enable Recording</label>
+        </div>
+
+        <div class="form-group">
+          <label for="window-width">Window Width</label>
+          <input type="number" id="window-width" value="1280">
+        </div>
+
+        <div class="form-group">
+          <label for="window-height">Window Height</label>
+          <input type="number" id="window-height" value="720">
+        </div>
+
+        <div class="form-group">
+          <label for="recording-path">Recording Path</label>
+          <input type="text" id="recording-path" value="./recordings">
+        </div>
+      </div>
+
+      <div class="tab-content" id="run-agent">
+        <h2><i class="fas fa-play"></i> Run Agent</h2>
+        <div class="form-group">
+          <label for="task-input">Task Description</label>
+          <textarea id="task-input" rows="4" placeholder="Enter your task here..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="additional-info">Additional Information</label>
+          <textarea id="additional-info" rows="2" placeholder="Add any helpful context..."></textarea>
+        </div>
+
+        <div class="button-group">
+          <button id="run-btn" class="btn btn-primary">
+            <i class="fas fa-play"></i> Run Agent
+          </button>
+          <button id="stop-btn" class="btn btn-danger" disabled>
+            <i class="fas fa-stop"></i> Stop
+          </button>
+        </div>
+
+        <div class="browser-view" id="browser-view">
+          <div class="browser-placeholder">
+            <i class="fas fa-window-maximize"></i>
+            <p>Waiting for browser session...</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="results">
+        <h2><i class="fas fa-chart-bar"></i> Results</h2>
+        <div class="results-grid">
+          <div class="result-card">
+            <h3>Final Result</h3>
+            <div id="final-result" class="result-content"></div>
+          </div>
+          <div class="result-card">
+            <h3>Errors</h3>
+            <div id="errors" class="result-content"></div>
+          </div>
+          <div class="result-card">
+            <h3>Model Actions</h3>
+            <div id="model-actions" class="result-content"></div>
+          </div>
+          <div class="result-card">
+            <h3>Model Thoughts</h3>
+            <div id="model-thoughts" class="result-content"></div>
+          </div>
+        </div>
+
+        <div class="recording-display">
+          <h3>Recording</h3>
+          <div id="recording-gif"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
